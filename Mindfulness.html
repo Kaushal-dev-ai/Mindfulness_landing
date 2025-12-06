@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful - Stop Racing, Start Living</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // A calming teal/cyan palette
+                        'primary': '#0D9488', // teal-600
+                        'primary-dark': '#0F766E', // teal-700
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Apply the font family and smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: #334155; /* slate-700 */
+        }
+        /* Simple accordion for FAQ - optional */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary .plus-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Keyframes for the new heading animation */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* New Calm Gradient Text Style */
+        .calm-gradient-text {
+            font-weight: 800; /* extrabold */
+            /* Gradient from primary (teal-600) to blue-500 */
+            /* Changed to bottom-right for better multi-line rendering */
+            background-image: linear-gradient(to bottom right, #0D9488, #3b82f6); 
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback */
+            
+            /* Animation */
+            animation: fade-in-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+            will-change: opacity, transform; /* Hint for browser animation */
+        }
+    </style>
+</head>
+<body class="bg-stone-50">
+
+    <!-- 1. Navigation Bar -->
+    <!-- Updated for a modern, sticky, blurred background effect -->
+    <nav class="bg-stone-50/90 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="text-2xl font-bold text-primary">
+                    <a href="#">Mindful</a>
+                </div>
+                
+                <!-- Menu: Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#method" class="text-gray-600 hover:text-primary transition duration-300">Our Method</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary transition duration-300">Testimonials</a>
+                    <a href="#pricing" class="text-gray-600 hover:text-primary transition duration-300">Pricing</a>
+                </div>
+                
+                <!-- Primary CTA Button -->
+                <a href="#pricing" class="group relative hidden md:inline-block cursor-pointer overflow-hidden rounded-full border border-slate-300 bg-white pl-10 pr-5 py-2 text-center font-semibold text-slate-800 shadow-md transition-all duration-300 hover:border-slate-800">
+                    <!-- Normal state text -->
+                    <span class="inline-block transition-all duration-300 group-hover:translate-x-8 group-hover:opacity-0">
+                        Start Your 7-Day Free Trial
+                    </span>
+                    
+                    <!-- Hover state text + icon -->
+                    <div class="absolute inset-0 z-10 flex h-full w-full translate-x-12 items-center justify-center gap-2 text-white opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100">
+                        <span>Start Your 7-Day Free Trial</span>
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    
+                    <!-- Expanding background (the dot) -->
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-slate-800 transition-all duration-300 group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full group-hover:rounded-none group-hover:translate-y-0"></div>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <!-- Updated to a softer, more premium gradient -->
+    <header class="bg-gradient-to-br from-white to-sky-100">
+        <div class="container mx-auto px-6 py-24 md:py-32 text-center">
+            <h1 class="calm-gradient-text text-5xl md:text-7xl mb-6 leading-tight">
+                Stop Racing. Start Living.
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+                Find your calm and clarity in the chaos of everyday life. A simple, practical approach to mindfulness—designed for busy minds.
+            </p>
+            <a href="#pricing" class="group relative inline-block cursor-pointer overflow-hidden rounded-full border border-slate-300 bg-white pl-14 pr-8 py-3 text-lg font-semibold text-slate-800 shadow-lg transition-all duration-300 hover:border-slate-800">
+                <!-- Normal state text -->
+                <span class="inline-block transition-all duration-300 group-hover:translate-x-8 group-hover:opacity-0">
+                    Start Your Free 7-Day Journey
+                </span>
+                
+                <!-- Hover state text + icon -->
+                <div class="absolute inset-0 z-10 flex h-full w-full translate-x-12 items-center justify-center gap-2 text-white opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100">
+                    <span>Start Your Free 7-Day Journey</span>
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+                
+                <!-- Expanding background (the dot) -->
+                <div class="absolute left-6 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-slate-800 transition-all duration-300 group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full group-hover:rounded-none group-hover:translate-y-0"></div>
+            </a>
+            <p class="mt-4 text-sm text-slate-500">or <a href="#" class="underline hover:text-primary">Download Your Free 5-Minute Meditation Guide</a></p>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. The Problem Section -->
+        <!-- No background change needed, uses body bg (stone-50) -->
+        <section id="problem" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
+                    Does Your Mind Feel Like a Browser with Too Many Tabs Open?
+                </h2>
+                <p class="text-lg text-slate-600 mb-12 max-w-3xl mx-auto">
+                    In an "always-on" world, your mind is constantly pulled in every direction. Do these sound familiar?
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                    <!-- Pain Point 1 -->
+                    <div class="bg-slate-50 p-8 rounded-lg shadow-sm">
+                        <span class="text-5xl mb-4 block" role="img" aria-label="brain emoji">🧠</span>
+                        <h3 class="text-xl font-bold mb-2">Constant Overwhelm</h3>
+                        <p class="text-slate-600">Stress and irritability over even small things.</p>
+                    </div>
+                    <!-- Pain Point 2 -->
+                    <div class="bg-slate-50 p-8 rounded-lg shadow-sm">
+                        <span class="text-5xl mb-4 block" role="img" aria-label="no entry emoji">🚫</span>
+                        <h3 class="text-xl font-bold mb-2">Lack of Focus</h3>
+                        <p class="text-slate-600">Difficulty concentrating without distractions.</p>
+                    </div>
+                    <!-- Pain Point 3 -->
+                    <div class="bg-slate-50 p-8 rounded-lg shadow-sm">
+                        <span class="text-5xl mb-4 block" role="img" aria-label="sleeping emoji">😴</span>
+                        <h3 class="text-xl font-bold mb-2">Poor Sleep</h3>
+                        <p class="text-slate-600">Nights spent replaying worries and to-do lists.</p>
+                    </div>
+                    <!-- Pain Point 4 -->
+                    <div class="bg-slate-50 p-8 rounded-lg shadow-sm">
+                        <span class="text-5xl mb-4 block" role="img" aria-label="robot emoji">🤖</span>
+                        <h3 class="text-xl font-bold mb-2">Autopilot Mode</h3>
+                        <p class="text-slate-600">You get things done, but feel disconnected.</p>
+                    </div>
+                </div>
+                <p class="text-center text-slate-600 mt-12 text-lg max-w-3xl mx-auto">
+                    It's not your fault — your mind has been running on autopilot. There’s a gentler, calmer way forward.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. The Solution Section -->
+        <!-- Set to white for A/B contrast -->
+        <section id="method" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+                    Mindfulness isn't about stopping your thoughts — it's about observing them.
+                </h2>
+                <p class="text-lg text-slate-600 mb-16 max-w-3xl mx-auto">
+                    Introducing <strong>Mindful</strong>, a simple, step-by-step guide to becoming calmer, more focused, and more present in your daily life.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Benefit 1 -->
+                    <div class="p-6">
+                        <span class="text-5xl text-primary mb-4 block" role="img" aria-label="meditation emoji">🧘</span>
+                        <h3 class="text-xl font-bold mb-2">Find Instant Calm</h3>
+                        <p class="text-slate-600">Quick 5-minute guided sessions for stress relief anytime.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="p-6">
+                        <span class="text-5xl text-primary mb-4 block" role="img" aria-label="sparkles emoji">✨</span>
+                        <h3 class="text-xl font-bold mb-2">Strengthen Focus</h3>
+                        <p class="text-slate-600">Science-backed techniques to train your attention and reduce procrastination.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="p-6">
+                        <span class="text-5xl text-primary mb-4 block" role="img" aria-label="heart emoji">❤️</span>
+                        <h3 class="text-xl font-bold mb-2">Respond, Not React</h3>
+                        <p class="text-slate-600">Learn emotional awareness and build healthier relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. How It Works -->
+        <!-- No background change needed, uses body bg (stone-50) -->
+        <section id="how-it-works" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-slate-800">
+                    Your Path to Presence — in Just 5 Minutes a Day
+                </h2>
+                <!-- Steps Container -->
+                <div class="relative max-w-3xl mx-auto">
+                    <!-- Dotted line connector -->
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 -translate-x-1/2 hidden md:block"></div>
+                    
+                    <!-- Step 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-12">
+                        <div class="md:w-1/2 md:pr-12 md:text-right">
+                            <div class="w-16 h-16 bg-primary text-white font-bold rounded-full text-2xl flex items-center justify-center mb-4 md:ml-auto shadow-lg z-10 relative">1</div>
+                            <h3 class="text-2xl font-bold mb-3 text-slate-800">Start Small</h3>
+                            <p class="text-slate-600">Begin with the foundational 7-day course. No experience required.</p>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-12">
+                        <div class="md:w-1/2 md:pr-12"></div>
+                        <div class="md:w-1/2 md:pl-12 md:text-left">
+                            <div class="w-16 h-16 bg-primary text-white font-bold rounded-full text-2xl flex items-center justify-center mb-4 md:mr-auto shadow-lg z-10 relative">2</div>
+                            <h3 class="text-2xl font-bold mb-3 text-slate-800">Build a Habit</h3>
+                            <p class="text-slate-600">Stay consistent using reminders, habit tracking, and on-the-go sessions.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 md:text-right">
+                            <div class="w-16 h-16 bg-primary text-white font-bold rounded-full text-2xl flex items-center justify-center mb-4 md:ml-auto shadow-lg z-10 relative">3</div>
+                            <h3 class="text-2xl font-bold mb-3 text-slate-800">Feel the Change</h3>
+                            <p class="text-slate-600">Many users feel calmer, sleep better, and gain clarity within one week.</p>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12"></div>
+                    </div>
+                </div>
+                <div class="text-center mt-16">
+                    <a href="#pricing" class="bg-slate-800 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-slate-700 transition duration-300">
+                        Start Building Your Habit Today
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Social Proof / Testimonials -->
+        <!-- Set to white for A/B contrast -->
+        <section id="testimonials" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">
+                    See How Others Found Their Calm
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">"I finally sleep through the night."</h3>
+                        <p class="text-slate-600 italic mb-6">
+                            "The Wind Down sessions changed my life. I used to lie awake for hours. Now I sleep deeply and wake up refreshed."
+                        </p>
+                        <p class="font-bold text-slate-900">— Sarah K., Los Angeles</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">"My team noticed the difference."</h3>
+                        <p class="text-slate-600 italic mb-6">
+                            "I’m calmer, less reactive, and more present at work and home. This program taught me how to press the pause button."
+                        </p>
+                        <p class="font-bold text-slate-900">— David L., Manager</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Meet Your Guide -->
+        <!-- No background change needed, uses body bg (stone-50) -->
+        <section id="guide" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center max-w-4xl mx-auto bg-slate-50 rounded-lg shadow-lg overflow-hidden">
+                    <div class="md:w-1/3">
+                        <img src="https://placehold.co/400x400/A7F3D0/334155?text=Alex+J." alt="Portrait of guide Alex Johnson" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:w-2/3 p-8 md:p-12">
+                        <h2 class="text-3xl font-bold text-slate-800 mb-4">Your Guide on This Journey</h2>
+                        <p class="text-lg text-slate-600 mb-4">
+                            Hi, I'm Alex Johnson, a certified mindfulness coach who discovered mindfulness while battling burnout.
+                        </p>
+                        <p class="text-slate-600 mb-4">
+                            I’m not here to teach complex theory—I’m here to give you practical tools that actually work in everyday life. I’ve helped over 5,000 people reclaim calm, clarity, and control.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Pricing / Offer Section -->
+        <!-- Set to white for A/B contrast -->
+        <section id="pricing" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">
+                    Choose Your Path to a More Mindful Life
+                </h2>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <!-- Monthly Plan -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200 w-full max-w-sm">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Monthly Plan</h3>
+                        <p class="text-4xl font-bold text-slate-800 mb-4">$14.99<span class="text-lg font-normal text-slate-500">/mo</span></p>
+                        <ul class="text-left space-y-2 text-slate-600 mb-8">
+                            <li><span class="text-primary mr-2">✓</span> Full access to all sessions</li>
+                            <li><span class="text-primary mr-2">✓</span> New content added monthly</li>
+                            <li><span class="text-primary mr-2">✓</span> Access to community forums</li>
+                        </ul>
+                        <a href="#" class="w-full block bg-slate-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-slate-700 transition duration-300">Start My Trial</a>
+                    </div>
+                    
+                    <!-- Annual Plan (Best Value) -->
+                    <div class="bg-white p-8 rounded-lg shadow-2xl border-2 border-primary w-full max-w-sm relative">
+                        <span class="absolute top-0 -mt-3 bg-primary text-white text-xs font-bold uppercase px-3 py-1 rounded-full">Best Value</span>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Annual Plan</h3>
+                        <p class="text-4xl font-bold text-slate-800 mb-4">$99<span class="text-lg font-normal text-slate-500">/year</span></p>
+                        <p class="text-primary font-bold mb-4">Save 45%</p>
+                        <ul class="text-left space-y-2 text-slate-600 mb-8">
+                            <li><span class="text-primary mr-2">✓</span> Full access to all sessions</li>
+                            <li><span class="text-primary mr-2">✓</span> New content added monthly</li>
+                            <li><span class="text-primary mr-2">✓</span> Access to community forums</li>
+                        </ul>
+                        <a href="#" class="w-full block bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary-dark transition duration-300">Start My Trial</a>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <p class="text-lg font-semibold text-slate-700">Try It Risk-Free</p>
+                    <p class="text-slate-600 max-w-md mx-auto">30-day, no-questions-asked refund if you don’t feel calmer, more focused, or more present.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ Section -->
+        <!-- No background change needed, uses body bg (stone-50) -->
+        <section id="faq" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">
+                    Have Questions?
+                </h2>
+                <div class="space-y-6">
+                    <!-- FAQ 1 -->
+                    <details class="bg-slate-50 p-6 rounded-lg shadow-sm">
+                        <summary class="font-bold text-lg text-slate-800 cursor-pointer flex justify-between items-center">
+                            I don’t have time.
+                            <span class="plus-icon text-primary text-2xl transition-transform duration-300">+</span>
+                        </summary>
+                        <p class="text-slate-600 mt-4">
+                            That’s exactly why this was built. Most sessions are only 2–5 minutes long, designed to fit into the busiest schedules.
+                        </p>
+                    </details>
+                    <!-- FAQ 2 -->
+                    <details class="bg-slate-50 p-6 rounded-lg shadow-sm">
+                        <summary class="font-bold text-lg text-slate-800 cursor-pointer flex justify-between items-center">
+                            My mind is too busy to meditate.
+                            <span class="plus-icon text-primary text-2xl transition-transform duration-300">+</span>
+                        </summary>
+                        <p class="text-slate-600 mt-4">
+                            Perfect — that means mindfulness will help you the most. Our guided sessions are made for "busy minds." You don't need an empty mind to start, you just need to press play.
+                        </p>
+                    </details>
+                    <!-- FAQ 3 -->
+                    <details class="bg-slate-50 p-6 rounded-lg shadow-sm">
+                        <summary class="font-bold text-lg text-slate-800 cursor-pointer flex justify-between items-center">
+                            Is this religious?
+                            <span class="plus-icon text-primary text-2xl transition-transform duration-300">+</span>
+                        </summary>
+                        <p class="text-slate-600 mt-4">
+                            No. Our approach is 100% secular and based on modern neuroscience. It's a practical training for your brain, not a spiritual practice.
+                        </p>
+                    </details>
+                    <!-- FAQ 4 -->
+                    <details class="bg-slate-50 p-6 rounded-lg shadow-sm">
+                        <summary class="font-bold text-lg text-slate-800 cursor-pointer flex justify-between items-center">
+                            What if I don’t like it?
+                            <span class="plus-icon text-primary text-2xl transition-transform duration-300">+</span>
+                        </summary>
+                        <p class="text-slate-600 mt-4">
+                            You can cancel your trial anytime. If you choose an annual plan, you are covered by our 30-day money-back guarantee. No questions asked.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Final Call-to-Action Section -->
+        <section id="final-cta" class="py-20 md:py-32 bg-primary text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    The Right Time to Find Calm Is Now.
+                </h2>
+                <p class="text-lg text-teal-100 mb-8 max-w-2xl mx-auto">
+                    Don’t spend another day on autopilot. A more present, peaceful life is waiting.
+                </p>
+                <a href="#pricing" class="group relative inline-block cursor-pointer overflow-hidden rounded-full border border-slate-300 bg-white pl-14 pr-8 py-3 text-lg font-semibold text-slate-800 shadow-lg transition-all duration-300 hover:border-slate-800">
+                    <!-- Normal state text -->
+                    <span class="inline-block transition-all duration-300 group-hover:translate-x-8 group-hover:opacity-0">
+                        Start Your Free 7-Day Journey Today
+                    </span>
+                    
+                    <!-- Hover state text + icon -->
+                    <div class="absolute inset-0 z-10 flex h-full w-full translate-x-12 items-center justify-center gap-2 text-white opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100">
+                        <span>Start Your Free 7-Day Journey Today</span>
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    
+                    <!-- Expanding background (the dot) -->
+                    <div class="absolute left-6 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-slate-800 transition-all duration-300 group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full group-hover:rounded-none group-hover:translate-y-0"></div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="py-12 bg-slate-800 text-slate-400">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <!-- Logo -->
+                <div class="text-2xl font-bold text-white mb-4 md:mb-0">
+                    Mindful
+                </div>
+                <!-- Social Media Icons -->
+                <div class="flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.229-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.229 1.664-4.77 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163m0-1.09c-3.264 0-3.67.015-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.057 1.277-.072 1.68-.072 4.947s.015 3.67.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.277.057 1.68.072 4.947.072s3.67-.015 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.057-1.277.072-1.68.072-4.947s-.015-3.67-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.67 1.088 15.264 1.073 12 1.073z"></path><path d="M12 7.27c-2.613 0-4.73 2.117-4.73 4.73s2.117 4.73 4.73 4.73 4.73-2.117 4.73-4.73-2.117-4.73-4.73-4.73zm0 7.339c-1.446 0-2.609-1.164-2.609-2.609s1.164-2.609 2.609-2.609 2.609 1.164 2.609 2.609-1.164 2.609-2.609 2.609z"></path><circle cx="16.965" cy="7.035" r="1.23"></circle></svg>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.35C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.732 0 1.325-.593 1.325-1.325V1.325C24 .593 23.407 0 22.675 0z"></path></svg>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-white" aria-label="YouTube">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12 9.545 15.568z"></main></svg>
+            
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between text-sm">
+                    <div class="flex space-x-4 mb-4 md:mb-0">
+                        <a href="#" class="hover:text-white">Blog</a>
+                        <a href="#" class="hover:text-white">Contact</a>
+                        <a href="#" class="hover:text-white">Privacy Policy</a>
+                        <a href="#" class="hover:text-white">Terms of Service</a>
+                    </div>
+                    <p>© 2025 Mindful. All rights reserved.</p>
+                </div>
+                <p class="text-xs text-slate-500 mt-8 text-center max-w-3xl mx-auto">
+                    Disclaimer: This content is for educational and wellness purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
